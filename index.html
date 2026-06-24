@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="THE CONCRETE GROUP — Brand Identity System" />
+    <title>TCG — Brand System</title>
+
+    <!-- Preload critical fonts (stand-ins; swap when licensed faces confirmed) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900&family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon placeholder -->
+    <link rel="icon" type="image/svg+xml" href="/tcg-brand-system/favicon.svg" />
+
+    <!-- GitHub Pages SPA redirect receiver -->
+    <script>
+      (function(){
+        var p = window.location.search.match(/[?&]p=([^&]*)/);
+        if (p) {
+          var path = decodeURIComponent(p[1]);
+          var q = window.location.search.match(/[?&]q=([^&]*)/);
+          window.history.replaceState(null, null,
+            '/tcg-brand-system' + (path ? '/' + path : '') +
+            (q ? '?' + decodeURIComponent(q[1]) : '') +
+            window.location.hash
+          );
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
