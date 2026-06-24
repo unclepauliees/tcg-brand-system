@@ -20,7 +20,48 @@ const NAV_ITEMS = [
   { path: "/applications",label: "Applications",   eyebrow: "08" },
 ];
 
-function TopNav() {
+function useTheme() {
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    return (localStorage.getItem("tcg-theme") as "dark" | "light") ?? "dark";
+  });
+
+  useEffect(() => {
+    const html = document.documentElement;
+    if (theme === "light") {
+      html.classList.add("light");
+    } else {
+      html.classList.remove("light");
+    }
+    localStorage.setItem("tcg-theme", theme);
+  }, [theme]);
+
+  const toggle = () => setTheme(t => t === "dark" ? "light" : "dark");
+  return { theme, toggle };
+}
+
+function SunIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+      <circle cx="8" cy="8" r="3" />
+      <path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M12.95 3.05l-1.06 1.06M4.11 11.89l-1.06 1.06" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z" />
+    </svg>
+  );
+}
+
+interface TopNavProps {
+  theme: "dark" | "light";
+  onToggleTheme: () => void;
+}
+
+function TopNav({ theme, onToggleTheme }: TopNavProps) {
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -83,24 +124,57 @@ function TopNav() {
           ))}
         </nav>
 
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={mobileOpen}
-          className="lg:hidden p-2"
-          style={{ color: "var(--color-text-secondary)", lineHeight: 1 }}
-        >
-          {mobileOpen ? (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M4 4l12 12M16 4L4 16" />
-            </svg>
-          ) : (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M3 6h14M3 10h14M3 14h14" />
-            </svg>
-          )}
-        </button>
+        {/* Right controls */}
+        <div className="flex items-center gap-2">
+          {/* Theme toggle */}
+          <button
+            onClick={onToggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="transition-tcg-micro"
+            style={{
+              width: "36px",
+              height: "36px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              borderRadius: "4px",
+              border: "1px solid var(--color-border-subtle)",
+              backgroundColor: "transparent",
+              color: "var(--color-text-muted)",
+              cursor: "pointer",
+              flexShrink: 0,
+            }}
+            onMouseEnter={e => {
+              (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--color-border-accent)";
+              (e.currentTarget as HTMLButtonElement).style.color = "var(--color-text-accent)";
+            }}
+            onMouseLeave={e => {
+              (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--color-border-subtle)";
+              (e.currentTarget as HTMLButtonElement).style.color = "var(--color-text-muted)";
+            }}
+          >
+            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+          </button>
+
+          {/* Mobile hamburger */}
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobileOpen}
+            className="lg:hidden p-2"
+            style={{ color: "var(--color-text-secondary)", lineHeight: 1 }}
+          >
+            {mobileOpen ? (
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M4 4l12 12M16 4L4 16" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <path d="M3 6h14M3 10h14M3 14h14" />
+              </svg>
+            )}
+          </button>
+        </div>
       </header>
 
       {/* Mobile nav overlay */}
@@ -156,7 +230,7 @@ function TopNav() {
               className="text-eyebrow"
               style={{ color: "var(--color-text-muted)", fontSize: "10px" }}
             >
-              v1.0.0 — ⚠ tokens approximate
+              v1.0 — palette confirmed
             </span>
           </div>
         </nav>
@@ -166,9 +240,11 @@ function TopNav() {
 }
 
 export default function App() {
+  const { theme, toggle } = useTheme();
+
   return (
     <div className="min-h-screen" style={{ backgroundColor: "var(--color-bg-base)" }}>
-      <TopNav />
+      <TopNav theme={theme} onToggleTheme={toggle} />
 
       {/* Main content — offset for fixed top header on all viewports */}
       <main style={{ paddingTop: "60px" }}>

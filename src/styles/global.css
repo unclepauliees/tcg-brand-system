@@ -24,6 +24,10 @@
     color-scheme: dark;
   }
 
+  html.light {
+    color-scheme: light;
+  }
+
   body {
     background-color: var(--color-bg-base);
     color: var(--color-text-primary);

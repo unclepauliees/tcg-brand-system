@@ -181,6 +181,43 @@
 }
 
 /* ============================================================
+ * Light mode — flip semantic layer only. Primitives unchanged.
+ * Triggered by html.light class (toggled via JS, persisted in localStorage).
+ *
+ * Dark brass for text on light bg — #7D6128, 4.67:1 on #ECEAE3 (WCAG AA ✓)
+ * ============================================================ */
+html.light {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --tcg-semantic-color-bg-base:           var(--tcg-primitive-color-off-white);
+  --tcg-semantic-color-bg-surface:        var(--tcg-primitive-color-neutral-50);
+  --tcg-semantic-color-bg-surface-raised: var(--tcg-primitive-color-neutral-0);
+  --tcg-semantic-color-bg-invert:         var(--tcg-primitive-color-concrete-black);
+  --tcg-semantic-color-bg-invert-muted:   var(--tcg-primitive-color-neutral-800);
+
+  /* Text */
+  --tcg-semantic-color-text-primary:      var(--tcg-primitive-color-concrete-black);
+  --tcg-semantic-color-text-secondary:    var(--tcg-primitive-color-neutral-600);
+  --tcg-semantic-color-text-muted:        var(--tcg-primitive-color-neutral-400);
+  --tcg-semantic-color-text-accent:       #7D6128;
+  --tcg-semantic-color-text-on-invert:    var(--tcg-primitive-color-off-white);
+  --tcg-semantic-color-text-on-accent:    var(--tcg-primitive-color-true-black);
+
+  /* Borders */
+  --tcg-semantic-color-border-subtle:     var(--tcg-primitive-color-neutral-200);
+  --tcg-semantic-color-border-default:    var(--tcg-primitive-color-neutral-300);
+  --tcg-semantic-color-border-strong:     var(--tcg-primitive-color-neutral-500);
+  --tcg-semantic-color-border-accent:     #7D6128;
+  --tcg-semantic-color-border-sage:       var(--tcg-primitive-color-sage);
+
+  /* State */
+  --tcg-semantic-color-state-error:       #A93226;
+  --tcg-semantic-color-state-success:     #2E6B42;
+  --tcg-semantic-color-state-warning:     #7D6128;
+}
+
+/* ============================================================
  * Convenience aliases — these are what components reference.
  * Never use --tcg-primitive-* directly in components.
  * ============================================================ */
