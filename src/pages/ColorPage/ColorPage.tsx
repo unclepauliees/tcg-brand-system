@@ -25,11 +25,11 @@ function wcagLevel(ratio: number): { level: string; pass: boolean; large: boolea
 }
 
 const PALETTE = [
-  { name: "Concrete Black",  hex: "#1C1C1A", role: "Primary dark ground",    status: "APPROXIMATE" },
-  { name: "Brass",           hex: "#C8A35C", role: "Primary accent",          status: "APPROXIMATE" },
-  { name: "Sage",            hex: "#6E7656", role: "Secondary accent",         status: "APPROXIMATE" },
-  { name: "Off-White",       hex: "#ECEAE3", role: "Light ground",            status: "APPROXIMATE" },
-  { name: "Mid Grey",        hex: "#4A4D45", role: "Neutral mid-tone",         status: "APPROXIMATE" },
+  { name: "Concrete Black",  hex: "#1C1C1A", role: "Primary dark ground",    status: "CONFIRMED" },
+  { name: "Brass",           hex: "#C49A3C", role: "Primary accent",          status: "CONFIRMED" },
+  { name: "Sage",            hex: "#7D8B6D", role: "Secondary accent",         status: "CONFIRMED" },
+  { name: "Off-White",       hex: "#ECEAE3", role: "Light ground",            status: "CONFIRMED" },
+  { name: "Mid Grey",        hex: "#4A4D45", role: "Neutral mid-tone",         status: "CONFIRMED" },
   { name: "True Black",      hex: "#0F0F0D", role: "Maximum depth",            status: "CONFIRMED" },
   { name: "Neutral 300",     hex: "#BAB6AB", role: "Secondary text on dark",  status: "CONFIRMED" },
   { name: "Neutral 700",     hex: "#333330", role: "Subtle borders",           status: "CONFIRMED" },
@@ -37,7 +37,7 @@ const PALETTE = [
 ];
 
 // Matrix: text colors × background colors
-const TEXT_COLORS   = ["#ECEAE3", "#C8A35C", "#BAB6AB", "#6B6860"];
+const TEXT_COLORS   = ["#ECEAE3", "#C49A3C", "#BAB6AB", "#6B6860"];
 const BG_COLORS     = ["#1C1C1A", "#242421", "#333330", "#ECEAE3", "#F5F3EC"];
 const TEXT_LABELS   = ["Off-White", "Brass", "Neutral-300", "Neutral-500"];
 const BG_LABELS     = ["Concrete Black", "Neutral-800", "Neutral-700", "Off-White", "Neutral-50"];
@@ -50,10 +50,10 @@ const SEMANTIC_ROLES = [
   { token: "--color-text-primary",      value: "#ECEAE3", description: "Primary text on dark" },
   { token: "--color-text-secondary",    value: "#BAB6AB", description: "Supporting text" },
   { token: "--color-text-muted",        value: "#6B6860", description: "De-emphasised text" },
-  { token: "--color-text-accent",       value: "#C8A35C", description: "Brass highlight" },
+  { token: "--color-text-accent",       value: "#C49A3C", description: "Brass highlight" },
   { token: "--color-border-subtle",     value: "#333330", description: "Hairline dividers" },
-  { token: "--color-border-accent",     value: "#C8A35C", description: "Brass borders" },
-  { token: "--color-border-sage",       value: "#6E7656", description: "Sage borders" },
+  { token: "--color-border-accent",     value: "#C49A3C", description: "Brass borders" },
+  { token: "--color-border-sage",       value: "#7D8B6D", description: "Sage borders" },
 ];
 
 export default function ColorPage() {
@@ -127,22 +127,20 @@ export default function ColorPage() {
                   <div style={{ fontFamily: "var(--font-body)", fontSize: "12px", color: "var(--color-text-muted)", marginBottom: "6px" }}>
                     {color.role}
                   </div>
-                  {color.status === "APPROXIMATE" && (
-                    <span
-                      style={{
-                        fontFamily: "var(--font-eyebrow)",
-                        fontSize: "9px",
-                        letterSpacing: "0.1em",
-                        textTransform: "uppercase",
-                        color: "var(--color-state-warning)",
-                        backgroundColor: "rgba(200,163,92,0.1)",
-                        padding: "2px 6px",
-                        borderRadius: "2px",
-                      }}
-                    >
-                      ⚠ Approximate
-                    </span>
-                  )}
+                  <span
+                    style={{
+                      fontFamily: "var(--font-eyebrow)",
+                      fontSize: "9px",
+                      letterSpacing: "0.1em",
+                      textTransform: "uppercase",
+                      color: "var(--color-state-success)",
+                      backgroundColor: "rgba(74,124,89,0.12)",
+                      padding: "2px 6px",
+                      borderRadius: "2px",
+                    }}
+                  >
+                    ✓ Confirmed
+                  </span>
                 </div>
               </div>
             );
@@ -308,8 +306,8 @@ export default function ColorPage() {
           </table>
         </div>
 
-        <p style={{ marginTop: "24px", color: "var(--color-text-muted)", fontSize: "12px", fontFamily: "var(--font-eyebrow)", letterSpacing: "0.05em" }}>
-          ⚠ Contrast ratios are calculated from APPROXIMATE hex values. Recalculate after TCG confirms final values.
+        <p style={{ marginTop: "24px", color: "var(--color-state-success)", fontSize: "12px", fontFamily: "var(--font-eyebrow)", letterSpacing: "0.05em" }}>
+          ✓ Contrast ratios reflect CONFIRMED v1.0 final hex values. Palette locked.
         </p>
       </section>
     </div>

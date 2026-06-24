@@ -178,10 +178,10 @@ export default function FoundationPage() {
           style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}
         >
           {[
-            "⚠ All brand hex values are APPROXIMATE — confirm with TCG before production.",
-            "⚠ Font families are STAND-INS — swap in licensed faces via src/styles/global.css.",
-            "⚠ Logo slot reserved — supply official SVG; do not generate artwork.",
-            "⚠ Stat values marked [XX] — replace with confirmed TCG figures.",
+            { text: "✓ Brand hex values CONFIRMED — v1.0 final palette locked. brass #C49A3C · ground #1C1C1A.", status: "success" },
+            { text: "⚠ Font families are STAND-INS — swap in licensed faces via src/styles/global.css.", status: "warning" },
+            { text: "⚠ Logo slot reserved — supply official SVG; do not generate artwork.", status: "warning" },
+            { text: "⚠ Stat values marked [XX] — replace with confirmed TCG figures.", status: "warning" },
           ].map((note, i) => (
             <p
               key={i}
@@ -189,11 +189,11 @@ export default function FoundationPage() {
                 fontFamily: "var(--font-eyebrow)",
                 fontSize: "10px",
                 letterSpacing: "0.08em",
-                color: "var(--color-state-warning)",
+                color: note.status === "success" ? "var(--color-state-success)" : "var(--color-state-warning)",
                 lineHeight: 1.6,
               }}
             >
-              {note}
+              {note.text}
             </p>
           ))}
         </div>
